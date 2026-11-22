@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+if [ ! -d node_modules ]; then
+  echo "ERROR: no existe node_modules. Ejecuta 'npm install' antes de commitear."
+  exit 1
+fi
+
+echo "Formateando con Prettier..."
+npx --no-install prettier --write . || exit 1
+
+# Re-anade los archivos que Prettier haya reformateado.
+git add -u

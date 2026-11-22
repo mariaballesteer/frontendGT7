@@ -1,0 +1,8 @@
+# Propietarios por defecto de todo el repositorio.
+# GitHub pedira revision a uno de ellos en cada Pull Request.
+* @neri-um @swagdogeman @josejavierml03 @juanlaxO3
+
+# Cuando existan carpetas de codigo, se puede afinar por area. Ejemplos:
+# /src/components/ @neri-um
+# /src/pages/      @swagdogeman
+# /.github/        @juanlaxO3

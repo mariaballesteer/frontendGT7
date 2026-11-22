@@ -1,0 +1,23 @@
+#!/bin/sh
+# Valida que el mensaje siga Conventional Commits.
+# Se activa con: git config core.hooksPath .githooks
+
+msg_file="$1"
+first_line=$(head -n 1 "$msg_file" | tr -d '\r')
+
+case "$first_line" in
+  "Merge "* | "Revert "* | "fixup! "* | "squash! "*)
+    exit 0
+    ;;
+esac
+
+pattern='^(feat|fix|docs|test|refactor|chore|ci|build|perf|style|revert)(\([a-z0-9._/-]+\))?!?: .+'
+
+if ! printf '%s\n' "$first_line" | grep -Eq "$pattern"; then
+  echo "ERROR: commit invalido."
+  echo ""
+  echo "Usa Conventional Commits: tipo(ambito): descripcion"
+  echo "Tipos: feat, fix, docs, test, refactor, chore, ci, build, perf, style, revert"
+  echo "Ejemplo: feat(ui): anade pantalla de login"
+  exit 1
+fi
