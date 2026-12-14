@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comparador de algoritmos</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Comparador de algoritmos</h1>
+      <p class="subtitle">
+        Ejecuta un algoritmo en los seis lenguajes soportados y compara sus tiempos de ejecución.
+      </p>
+
+      <form id="benchmark-form" class="controls">
+        <div class="field">
+          <label for="algorithm">Algoritmo</label>
+          <select id="algorithm"></select>
+        </div>
+
+        <div class="field">
+          <label for="size">Tamaño de entrada</label>
+          <input id="size" type="number" value="1000" min="1" step="1" />
+        </div>
+
+        <button id="run" type="submit">Ejecutar</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite" data-state="idle">
+        Elige un algoritmo y pulsa Ejecutar.
+      </p>
+
+      <div class="table-wrapper">
+        <table id="results">
+          <thead>
+            <tr>
+              <th>Lenguaje</th>
+              <th>Algoritmo</th>
+              <th>Tamaño</th>
+              <th>Tiempo (ms)</th>
+              <th>Runs</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
