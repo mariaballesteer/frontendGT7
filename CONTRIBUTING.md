@@ -235,7 +235,9 @@ npm test
 npm run build
 ```
 
-Cuando exista código real, sustituye los placeholders de `test` y `build` en `package.json`. Si el build genera otra carpeta, actualiza `path` en el paso de artefacto.
+`npm test` ejecuta los tests de contrato con el runner integrado de Node (`node:test`). Comprueban que los mocks devuelven el JSON acordado para los 6 lenguajes y los 6 algoritmos. Al añadir tests nuevos, nómbralos con el sufijo `.test.js` para que el runner los detecte.
+
+Cuando exista código real, sustituye el placeholder de `build` en `package.json`. Si el build genera otra carpeta, actualiza `path` en el paso de artefacto.
 
 ## Secretos
 

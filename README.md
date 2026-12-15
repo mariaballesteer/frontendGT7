@@ -1,6 +1,6 @@
 # Frontend GT7
 
-Frontend del proyecto global (Grupo 1). Permite elegir un algoritmo clásico y un tamaño de entrada y muestra el tiempo de ejecución en los seis lenguajes soportados: C++, Java, TypeScript, PHP, JavaScript y Python.
+Frontend del proyecto global (Grupo 7). Permite elegir un algoritmo clásico y un tamaño de entrada y muestra el tiempo de ejecución en los seis lenguajes soportados: C++, Java, TypeScript, PHP, JavaScript y Python.
 
 En esta primera versión los microservicios se simulan con mocks dentro del navegador. La interfaz y el contrato están preparados para sustituirlos por llamadas HTTP reales.
 
@@ -28,7 +28,7 @@ Si el puerto 3000 está ocupado: `PORT=3001 npm start`.
 | `npm start`      | Sirve el frontend en el puerto 3000 |
 | `npm run lint`   | Ejecuta ESLint                      |
 | `npm run format` | Formatea con Prettier               |
-| `npm test`       | Tests (pendiente de configurar)     |
+| `npm test`       | Tests de contrato de los mocks      |
 | `npm run build`  | Build (no necesario todavía)        |
 
 ## Uso
@@ -68,6 +68,16 @@ Respuesta `200 OK`:
 
 Identificadores de lenguaje acordados: `cpp`, `java`, `typescript`, `php`, `javascript`, `python`.
 
+## Tests
+
+Los tests de contrato comprueban con `node:test` que los mocks devuelven el JSON acordado para los 6 lenguajes y los 6 algoritmos: claves exactas, tipos, `language` en minúsculas, `size` entero, `timeMs` numérico positivo y `runs: 5`. También verifican que `mockRunBenchmark` devuelve los 6 resultados ordenados por tiempo.
+
+```bash
+npm test
+```
+
+Estos tests se ejecutan en el job `test` del workflow de CI.
+
 ## Estructura
 
 ```text
@@ -76,12 +86,14 @@ style.css                    Estilos
 src/main.js                  Lógica de la interfaz
 src/mocks/benchmarkMock.js   Mocks de los 6 microservicios
 scripts/serve.mjs            Servidor estático para desarrollo
+test/benchmarkMock.contract.test.js   Tests de contrato de los mocks
 ```
 
 ## Estado y siguientes pasos
 
 - [x] UI funcional con mocks de los 6 lenguajes
 - [x] Servidor local para desarrollo
+- [x] Tests de contrato de los mocks
 - [ ] Tests unitarios de la web
 - [ ] Sustituir el mock por peticiones HTTP reales a los microservicios
 - [ ] Tests de integración de la aplicación completa
