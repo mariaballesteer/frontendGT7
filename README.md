@@ -23,13 +23,16 @@ Si el puerto 3000 está ocupado: `PORT=3001 npm start`.
 
 ## Scripts
 
-| Script           | Descripción                         |
-| ---------------- | ----------------------------------- |
-| `npm start`      | Sirve el frontend en el puerto 3000 |
-| `npm run lint`   | Ejecuta ESLint                      |
-| `npm run format` | Formatea con Prettier               |
-| `npm test`       | Tests de contrato de los mocks      |
-| `npm run build`  | Build (no necesario todavía)        |
+| Script                  | Descripción                                    |
+| ----------------------- | ---------------------------------------------- |
+| `npm start`             | Sirve el frontend en el puerto 3000            |
+| `npm run format`        | Formatea con Prettier                          |
+| `npm run format:check`  | Comprueba el formato con Prettier              |
+| `npm run lint`          | Ejecuta ESLint                                 |
+| `npm test`              | Tests de contrato + tests unitarios y de UI    |
+| `npm run test:contract` | Tests de contrato de los mocks con `node:test` |
+| `npm run test:unit`     | Tests unitarios y de UI con Vitest + jsdom     |
+| `npm run build`         | Genera el build estático en `dist/`            |
 
 ## Uso
 
@@ -70,23 +73,42 @@ Identificadores de lenguaje acordados: `cpp`, `java`, `typescript`, `php`, `java
 
 ## Tests
 
-Los tests de contrato comprueban con `node:test` que los mocks devuelven el JSON acordado para los 6 lenguajes y los 6 algoritmos: claves exactas, tipos, `language` en minúsculas, `size` entero, `timeMs` numérico positivo y `runs: 5`. También verifican que `mockRunBenchmark` devuelve los 6 resultados ordenados por tiempo.
+Hay dos suites:
+
+- **Contrato** (`node:test`): comprueban que los mocks devuelven el JSON acordado para los 6 lenguajes y los 6 algoritmos: claves exactas, tipos, `language` en minúsculas, `size` entero, `timeMs` numérico positivo y `runs: 5`. También verifican que `mockRunBenchmark` devuelve los 6 resultados ordenados por tiempo.
+- **Unitarios y de UI** (`Vitest` + `jsdom`): validación de tamaño y algoritmo, mediana y 5 ejecuciones, los 6 lenguajes, render de la tabla, orden, estados de carga/error, activación y desactivación del botón y arranque de la aplicación.
 
 ```bash
-npm test
+npm test                 # ejecuta contrato + unitarios/UI
+npm run test:contract    # solo contrato
+npm run test:unit        # solo unitarios/UI
 ```
 
 Estos tests se ejecutan en el job `test` del workflow de CI.
+
+## Build
+
+`npm run build` genera un build estático en `dist/` con `index.html`, `style.css` y `src/` listo para servir sin bundler. `dist/` está ignorado por Git.
+
+```bash
+npm run build
+```
 
 ## Estructura
 
 ```text
 index.html                   Formulario y tabla
 style.css                    Estilos
-src/main.js                  Lógica de la interfaz
+src/main.js                  Punto de entrada que inicializa la aplicación
+src/app.js                   Lógica de la interfaz
+src/table.js                 Render de la tabla y etiquetas
+src/validation.js            Validación de tamaño y algoritmo
 src/mocks/benchmarkMock.js   Mocks de los 6 microservicios
 scripts/serve.mjs            Servidor estático para desarrollo
+scripts/build.mjs            Genera el build estático en dist/
 test/benchmarkMock.contract.test.js   Tests de contrato de los mocks
+test/unit/                   Tests unitarios y de UI con Vitest + jsdom
+vitest.config.js             Configuración de Vitest
 ```
 
 ## Estado y siguientes pasos
@@ -94,7 +116,8 @@ test/benchmarkMock.contract.test.js   Tests de contrato de los mocks
 - [x] UI funcional con mocks de los 6 lenguajes
 - [x] Servidor local para desarrollo
 - [x] Tests de contrato de los mocks
-- [ ] Tests unitarios de la web
+- [x] Tests unitarios y de UI con Vitest + jsdom
+- [x] Build estático en `dist/`
 - [ ] Sustituir el mock por peticiones HTTP reales a los microservicios
 - [ ] Tests de integración de la aplicación completa
 - [ ] Docker y despliegue conjunto

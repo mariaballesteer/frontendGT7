@@ -235,9 +235,14 @@ npm test
 npm run build
 ```
 
-`npm test` ejecuta los tests de contrato con el runner integrado de Node (`node:test`). Comprueban que los mocks devuelven el JSON acordado para los 6 lenguajes y los 6 algoritmos. Al añadir tests nuevos, nómbralos con el sufijo `.test.js` para que el runner los detecte.
+`npm test` ejecuta dos suites:
 
-Cuando exista código real, sustituye el placeholder de `build` en `package.json`. Si el build genera otra carpeta, actualiza `path` en el paso de artefacto.
+- `npm run test:contract`: tests de contrato de los mocks con `node:test` (`test/benchmarkMock.contract.test.js`).
+- `npm run test:unit`: tests unitarios y de UI con Vitest y jsdom (`test/unit/**/*.test.js`).
+
+Al añadir tests unitarios o de UI, colócalos en `test/unit/` con sufijo `.test.js`. Los tests de contrato se mantienen en su archivo para el runner de Node.
+
+`npm run build` ejecuta `scripts/build.mjs` y genera el artefacto estático en `dist/` copiando `index.html`, `style.css` y `src/`. El job `package` falla si no se genera `dist/`.
 
 ## Secretos
 
