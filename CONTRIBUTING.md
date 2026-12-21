@@ -242,7 +242,7 @@ npm run build
 
 Al añadir tests unitarios o de UI, colócalos en `test/unit/` con sufijo `.test.js`. Los tests de contrato se mantienen en su archivo para el runner de Node.
 
-`npm run build` ejecuta `scripts/build.mjs` y genera el artefacto estático en `dist/` copiando `index.html`, `style.css` y `src/`. El job `package` falla si no se genera `dist/`.
+`npm run build` ejecuta `scripts/build.mjs` y genera el artefacto estático en `dist/` copiando `index.html`, `style.css`, `config.js` y `src/`. El job `package` falla si no se genera `dist/`.
 
 ## Secretos
 

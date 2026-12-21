@@ -4,7 +4,7 @@ import process from 'node:process';
 
 const root = resolve(process.cwd());
 const dist = resolve(root, 'dist');
-const entries = ['index.html', 'style.css', 'src'];
+const entries = ['index.html', 'style.css', 'config.js', 'src'];
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });

@@ -19,6 +19,8 @@ const RESULTS = [
   { language: 'python', algorithm: 'mergesort', size: 1000, timeMs: 45.7, runs: 5 },
 ];
 
+const SUCCESS_OUTCOME = { results: RESULTS, failures: [] };
+
 function mount() {
   document.body.innerHTML = BODY_HTML.replace(/<script[\s\S]*?<\/script>/gi, '');
 }
@@ -121,7 +123,7 @@ describe('createApp', () => {
   });
 
   it('ejecuta el benchmark con el algoritmo y tamaño elegidos y renderiza los resultados', async () => {
-    const runBenchmark = vi.fn().mockResolvedValue(RESULTS);
+    const runBenchmark = vi.fn().mockResolvedValue(SUCCESS_OUTCOME);
     createApp({ document, algorithms: ALGORITHMS, runBenchmark });
     getElement('algorithm').value = 'quicksort';
     getElement('size').value = '2000';
@@ -162,12 +164,50 @@ describe('createApp', () => {
     expect(getElement('status').textContent).toBe('Ejecutando los 6 servicios...');
     expect(document.querySelectorAll('tbody tr')).toHaveLength(0);
 
-    resolveRun(RESULTS);
+    resolveRun(SUCCESS_OUTCOME);
     await flush();
 
     expect(getElement('run').disabled).toBe(false);
     expect(getElement('status').dataset.state).toBe('ok');
     expect(document.querySelectorAll('tbody tr')).toHaveLength(6);
+  });
+
+  it('muestra resultados parciales si falla alguno de los servicios', async () => {
+    const runBenchmark = vi.fn().mockResolvedValue({
+      results: RESULTS.slice(0, 5),
+      failures: [{ language: 'python', message: 'HTTP 500' }],
+    });
+    createApp({ document, algorithms: ALGORITHMS, runBenchmark });
+    getElement('size').value = '1000';
+
+    submit();
+    await flush();
+
+    expect(document.querySelectorAll('tbody tr')).toHaveLength(5);
+    expect(getElement('status').dataset.state).toBe('partial');
+    expect(getElement('status').textContent).toContain('Servicios con error: Python.');
+    expect(getElement('run').disabled).toBe(false);
+  });
+
+  it('muestra un error si fallan todos los servicios', async () => {
+    const runBenchmark = vi.fn().mockResolvedValue({
+      results: [],
+      failures: [
+        { language: 'java', message: 'HTTP 500' },
+        { language: 'python', message: 'Tiempo de espera agotado (5000 ms)' },
+      ],
+    });
+    createApp({ document, algorithms: ALGORITHMS, runBenchmark });
+    getElement('size').value = '1000';
+
+    submit();
+    await flush();
+
+    expect(document.querySelectorAll('tbody tr')).toHaveLength(0);
+    expect(getElement('status').dataset.state).toBe('error');
+    expect(getElement('status').textContent).toContain('No se pudo obtener ningún resultado');
+    expect(getElement('status').textContent).toContain('Java (HTTP 500)');
+    expect(getElement('run').disabled).toBe(false);
   });
 
   it('muestra el error, limpia la tabla y reactiva el botón si falla el benchmark', async () => {

@@ -1,4 +1,8 @@
 import { createApp } from './app.js';
-import { ALGORITHMS, mockRunBenchmark } from './mocks/benchmarkMock.js';
+import { createBenchmarkClient } from './api/benchmarkClient.js';
+import { readConfig } from './config.js';
+import { ALGORITHMS } from './mocks/benchmarkMock.js';
 
-createApp({ document, algorithms: ALGORITHMS, runBenchmark: mockRunBenchmark });
+const client = createBenchmarkClient({ config: readConfig() });
+
+createApp({ document, algorithms: ALGORITHMS, runBenchmark: client.runBenchmark });

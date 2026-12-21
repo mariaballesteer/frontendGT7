@@ -1,4 +1,4 @@
-import { ALGORITHM_LABELS, clearResults, renderResults } from './table.js';
+import { ALGORITHM_LABELS, LANGUAGE_LABELS, clearResults, renderResults } from './table.js';
 import { validateAlgorithm, validateSize } from './validation.js';
 
 function getRequiredElement(document, id) {
@@ -83,8 +83,34 @@ export function createApp({ document, algorithms, runBenchmark }) {
     setStatus('Ejecutando los 6 servicios...', 'loading');
 
     try {
-      const results = await runBenchmark({ algorithm, size });
+      const outcome = await runBenchmark({ algorithm, size });
+      const { results, failures = [] } = outcome;
+
+      if (results.length === 0 && failures.length > 0) {
+        const details = failures
+          .map(
+            (failure) =>
+              `${LANGUAGE_LABELS[failure.language] ?? failure.language} (${failure.message})`,
+          )
+          .join(', ');
+        clearResults(tbody);
+        setStatus(`No se pudo obtener ningún resultado: ${details}.`, 'error');
+        return;
+      }
+
       renderResults(tbody, results);
+
+      if (failures.length > 0) {
+        const failedLanguages = failures
+          .map((failure) => LANGUAGE_LABELS[failure.language] ?? failure.language)
+          .join(', ');
+        setStatus(
+          `Resultados de ${ALGORITHM_LABELS[algorithm] ?? algorithm} con tamaño ${size}, ordenados por tiempo. Servicios con error: ${failedLanguages}.`,
+          'partial',
+        );
+        return;
+      }
+
       setStatus(
         `Resultados de ${ALGORITHM_LABELS[algorithm] ?? algorithm} con tamaño ${size}, ordenados por tiempo.`,
         'ok',
