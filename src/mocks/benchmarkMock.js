@@ -16,7 +16,7 @@ export const LANGUAGES = [
   { id: 'python', factor: 3 },
 ];
 
-const RUNS = 5;
+export const RUNS = 5;
 
 function hashText(text) {
   let value = 2166136261;
@@ -51,16 +51,19 @@ function estimateBaseTime(algorithm, size) {
   }
 }
 
-function median(values) {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  const [value] = sorted.slice(middle);
-
-  if (value === undefined) {
+export function median(values) {
+  if (!Array.isArray(values) || values.length === 0) {
     throw new Error('No se pudo calcular la mediana');
   }
 
-  return value;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+
+  if (sorted.length % 2 === 1) {
+    return sorted[middle];
+  }
+
+  return (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
 export function mockGetHealth() {
